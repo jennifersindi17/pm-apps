@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PM Apps · difinite</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <meta name="robots" content="noindex">
+  <script src="config.js"></script>
+  <style>
+    :root{--p:#7C4DFF;--pd:#5B32D6;--tx:#1A1530;--mut:#6E6A80}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+      font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--tx);
+      background:radial-gradient(1200px 600px at 20% 0%,#EDE6FF,transparent),linear-gradient(180deg,#F6F3FF,#F1EEF9)}
+    .card{background:#fff;border-radius:24px;padding:36px 40px;width:min(440px,92vw);text-align:center;
+      box-shadow:0 20px 60px rgba(60,40,140,.12)}
+    .logo{width:64px;height:64px;border-radius:16px;margin:0 auto 14px;display:block}
+    h1{margin:0;font-size:22px} .sub{color:var(--mut);font-size:14px;margin:6px 0 22px}
+    .spin{width:34px;height:34px;border:4px solid #E9E2FF;border-top-color:var(--p);border-radius:50%;margin:0 auto 16px;animation:s .8s linear infinite}
+    @keyframes s{to{transform:rotate(360deg)}}
+    .btn{display:inline-block;background:var(--p);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;box-shadow:0 6px 16px rgba(124,77,255,.3)}
+    .btn:hover{background:var(--pd)}
+    .note{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.5}
+    .err{color:#C02626;font-size:13.5px;margin-top:14px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="favicon.png" alt="PM Apps">
+    <h1 id="name">PM Apps</h1>
+    <div class="sub">Membuka aplikasi…</div>
+    <div class="spin" id="spin"></div>
+    <a class="btn" id="go" href="#">Buka PM Apps</a>
+    <div class="note">Login memakai akun Google kantor.<br>Jika halaman tidak terbuka otomatis, klik tombol di atas.</div>
+    <div class="err" id="err" hidden></div>
+  </div>
+  <script>
+    (function () {
+      var cfg = window.PM_APPS_CONFIG || {};
+      var base = String(cfg.APP_URL || '');
+      document.getElementById('name').textContent = (cfg.APP_NAME || 'PM Apps') + (cfg.COMPANY ? ' · ' + cfg.COMPANY : '');
+      if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(base) || /GANTI_DENGAN/.test(base)) {
+        document.getElementById('spin').hidden = true;
+        document.getElementById('go').hidden = true;
+        var e = document.getElementById('err');
+        e.hidden = false; e.textContent = 'APP_URL di config.js belum diisi dengan URL /exec Apps Script.';
+        return;
+      }
+      // Teruskan parameter & hash, mis. .../?page=kanban  ->  .../exec?page=kanban
+      var url = base + (location.search || '') + (location.hash || '');
+      document.getElementById('go').href = url;
+      location.replace(url);
+    })();
+  </script>
+</body>
+</html>

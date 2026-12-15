@@ -6,7 +6,7 @@
  * URL /exec tidak berubah, jadi file ini tidak perlu diubah lagi.
  */
 window.PM_APPS_CONFIG = {
-  APP_URL: 'https://script.google.com/a/macros/difinite.com/s/AKfycbyruhD-TARIxxSDOkyxNciT8BOMOsnbk7spc9iXCaAnTy505wmmB5W4SK3enUGmpVS8/exec',
+  APP_URL: 'https://script.google.com/a/macros/difinite.com/s/AKfycbznO0ouVxXQG1CYzMa_vm_yBQ6yQf7EIpbmx0X0p-AC0VK4QrU-BTUG_FMY51jZmwgS/exec',
   APP_NAME: 'PM Apps',
   COMPANY: 'difinite'
 };
